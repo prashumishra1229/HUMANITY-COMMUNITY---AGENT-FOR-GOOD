@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Community Helper AI Agent</title>
+</head>
+
+<body>
+  <h1>Community Resource Helper</h1>
+
+  <input id="query" placeholder="Enter your need here..." size="40">
+  <button onclick="ask()">Ask Agent</button>
+
+  <pre id="result"></pre>
+
+<script>
+async function ask() {
+    const q = document.getElementById("query").value;
+    const res = await fetch(`/ask?query=${q}`);
+    const data = await res.json();
+    document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+</body>
+</html>
